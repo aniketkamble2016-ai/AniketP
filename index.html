@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Nandu Be My Valentine 💝</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:radial-gradient(circle at top,#ff9a9e,#fad0c4);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  font-family:'Comic Sans MS','Segoe UI',sans-serif;
+}
+
+/* Floating hearts */
+.heart{
+  position:absolute;
+  font-size:32px;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(100vh) scale(0.5);opacity:0;}
+  20%{opacity:1;}
+  100%{transform:translateY(-10vh) scale(1.4);opacity:0;}
+}
+
+/* BIG CARD */
+.card{
+  background:white;
+  padding:45px 50px;
+  border-radius:30px;
+  text-align:center;
+  width:420px;
+  max-width:90vw;
+  box-shadow:0 25px 55px rgba(0,0,0,0.35);
+  animation:pop 1.2s ease;
+}
+
+@keyframes pop{
+  0%{transform:scale(0) rotate(-8deg);}
+  70%{transform:scale(1.1) rotate(4deg);}
+  100%{transform:scale(1) rotate(0);}
+}
+
+h1{
+  color:#ff4d6d;
+  font-size:38px;
+  animation:bounce 1.6s infinite;
+}
+
+@keyframes bounce{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-8px);}
+}
+
+#msg{
+  font-size:22px;
+  min-height:64px;
+  margin:18px 0;
+}
+
+.buttons{
+  display:flex;
+  justify-content:space-around;
+  margin-top:25px;
+}
+
+button{
+  padding:16px 30px;
+  border:none;
+  border-radius:40px;
+  font-size:20px;
+  cursor:pointer;
+  transition:all 0.3s ease;
+}
+
+#yes{
+  background:#ff4d6d;
+  color:white;
+  animation:pulse 1.4s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.15);}
+  100%{transform:scale(1);}
+}
+
+#no{
+  background:#eee;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC (THIS TIME PROPERLY) -->
+<audio id="sadMusic" loop preload="auto">
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_7e2e47a0d7.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="happyMusic" preload="auto">
+  <source src="https://cdn.pixabay.com/audio/2022/08/04/audio_7cbd1f1a8c.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="card">
+  <h1>Nandu 💖</h1>
+<div id="msg">Will you be my Valentine? 🥺💝</div>
+
+
+  <div class="buttons">
+    <button id="yes" onclick="yesClick()">YES 💖</button>
+    <button id="no" onclick="noClick()">NO 😐</button>
+  </div>
+</div>
+
+<script>
+let noCount = 0;
+const sadMusic = document.getElementById("sadMusic");
+const happyMusic = document.getElementById("happyMusic");
+
+const messages = [
+  "Are you sure? 😢💔",
+  "Please think again 🥺👉👈",
+  "My heart is breaking 😭💔",
+  "Don’t be this cruel 🥲",
+  "I’ll cry all night 😭🌙",
+  "You can’t escape love now 😌💘"
+];
+
+/* ✅ START MUSIC ON FIRST TOUCH (MOBILE SAFE) */
+function startMusic(){
+  sadMusic.play().catch(()=>{});
+  document.removeEventListener("click", startMusic);
+}
+document.addEventListener("click", startMusic);
+
+/* NO BUTTON */
+function noClick(){
+  noCount++;
+
+  document.getElementById("msg").innerText =
+    messages[Math.min(noCount-1, messages.length-1)];
+
+  // grow YES
+  document.getElementById("yes").style.transform =
+    `scale(${1 + noCount*0.35})`;
+
+  // shrink NO
+  const noBtn = document.getElementById("no");
+  noBtn.style.transform =
+    `scale(${1 - noCount*0.2})`;
+
+  burst();
+
+  if(noCount >= 6){
+    noBtn.style.display = "none";
+  }
+}
+
+/* YES BUTTON */
+function yesClick(){
+  sadMusic.pause();
+  sadMusic.currentTime = 0;
+  happyMusic.play();
+
+  const number = "917756829170";
+  const text =
+    "Hey ❤️\n" +
+    "I tried pressing NO but failed 😄💖\n" +
+    "The music changed… and my heart said YES 🥰";
+
+  setTimeout(()=>{
+    window.location.href =
+      "https://wa.me/" + number + "?text=" + encodeURIComponent(text);
+  }, 1800);
+}
+
+/* Floating hearts */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML=["💖","💘","❤️","😍","🥰","💕"][Math.floor(Math.random()*6)];
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(26+Math.random()*20)+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},280);
+
+/* Emoji burst */
+function burst(){
+  for(let i=0;i<14;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML=["😭","💔","🥺","😢"][Math.floor(Math.random()*4)];
+    h.style.left=(35+Math.random()*30)+"vw";
+    h.style.fontSize=(28+Math.random()*18)+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),4000);
+  }
+}
+</script>
+
+</body>
+</html>
